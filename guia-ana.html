@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia Anatech MG — rodar tudo sem gastar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marinho:#001336;--azul:#009CFE;--laranja:#FF8100;--papel:#F7F7F4;--linha:#E2E2DC;--texto:#1A2233;--cinza:#5B6478}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--papel);color:var(--texto);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:0 22px 90px}
+header{background:var(--marinho);color:#fff;padding:44px 0 40px;margin-bottom:34px}
+header .wrap{padding-bottom:0}
+.marca{font-family:Poppins;font-weight:800;letter-spacing:.14em;font-size:13px;color:#9FC6E8;margin-bottom:16px}
+h1{font-family:Poppins;font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1;letter-spacing:-.02em}
+header p{color:#B9C7DB;margin-top:14px;max-width:600px;font-size:15px}
+.indice{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:22px 24px;margin-bottom:38px}
+.indice h2{font-family:Poppins;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);margin-bottom:14px}
+.indice ol{margin-left:20px}.indice a{color:var(--azul);text-decoration:none;font-weight:500}
+.fase{margin-bottom:54px;display:block;scroll-margin-top:20px}
+.fase-num{display:inline-block;font-family:Poppins;font-weight:800;font-size:12px;letter-spacing:.12em;color:var(--laranja);margin-bottom:8px}
+h2.fase-titulo{font-family:Poppins;font-weight:700;font-size:clamp(22px,3.6vw,30px);letter-spacing:-.01em;margin-bottom:8px;color:var(--marinho)}
+.tempo{font-size:13px;color:var(--cinza);margin-bottom:22px}
+.passo{background:#fff;border:1px solid var(--linha);border-left:3px solid var(--azul);border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:14px}
+.passo b{font-family:Poppins;font-weight:600;display:block;margin-bottom:8px;font-size:15px}
+.passo p{font-size:15px;color:#2A3446}
+code{background:#EEF1F6;border:1px solid #DDE3EC;border-radius:6px;padding:2px 7px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:#0B2545;word-break:break-word}
+pre{background:#0B1A2E;color:#DCE7F5;border-radius:10px;padding:16px 18px;overflow-x:auto;margin:12px 0;font-size:13.5px;line-height:1.6}
+pre code{background:none;border:none;color:inherit;padding:0;font-size:inherit}
+a{color:var(--azul)}
+.ok{background:#F0FAF2;border:1px solid #BFE6C8;border-radius:10px;padding:13px 16px;margin-top:12px;font-size:14px;color:#186B36}
+.erro{background:#FFF7F0;border:1px solid #F5D6BC;border-radius:10px;padding:13px 16px;margin-top:12px;font-size:14px;color:#8A4A12}
+</style></head><body>
+<header><div class="wrap">
+<div class="marca">ANATECH MG</div>
+<h1>Rodar o time todo no seu notebook, sem gastar nada</h1>
+<p>Guia ponto a ponto, para quem nunca instalou nada. Cada passo mostra o que clicar, o que colar e como saber que deu certo.</p>
+</div></header>
+<div class="wrap">
+<div class="indice"><h2>O caminho</h2><ol>
+<li><a href="#f1">Fase 1 — Preparar o notebook</a> (20 min)</li>
+<li><a href="#f2">Fase 2 — Ligar o cérebro grátis</a> (10 min)</li>
+<li><a href="#f3">Fase 3 — WhatsApp atendendo</a> (30 min)</li>
+<li><a href="#f4">Fase 4 — Rotinas automáticas</a> (15 min)</li>
+<li><a href="#f5">Fase 5 — Publicar e vender</a></li>
+<li><a href="#f6">Fase 6 — Criar sistemas novos</a></li>
+<li><a href="#ajuda">Se travar, o que fazer</a></li>
+</ol></div>
+<section class="fase" id="f1">
+<div class="fase-num">FASE 1 DE 6</div>
+<h2 class="fase-titulo">Preparar o notebook</h2>
+<div class="tempo">Cerca de 20 minutos. É instalar dois programas e baixar o projeto.</div>
+
+<div class="passo"><b>1. Abrir o PowerShell</b>
+<p>Clique no menu Iniciar do Windows, digite <code>PowerShell</code> e clique em <strong>Windows PowerShell</strong>. Não precisa de administrador. Uma janela azul vai abrir, é nela que você cola os comandos.</p>
+<p>Para colar dentro dela: clique com o botão direito do mouse.</p></div>
+
+<div class="passo"><b>2. Instalar o Node.js</b>
+<p>Copie a linha abaixo, cole na janela e aperte Enter:</p>
+<pre><code>winget install OpenJS.NodeJS.LTS</code></pre>
+<p>Se aparecer pedido de aceite, digite <code>A</code> e Enter. Se o winget não existir, baixe pelo site: <a href="https://nodejs.org/pt/download" target="_blank">nodejs.org/pt/download</a>, escolha a versão <strong>LTS</strong>, clique em Windows, baixe o .msi e avance até Concluir.</p></div>
+
+<div class="passo"><b>3. Fechar e abrir o PowerShell de novo</b>
+<p>Esse passo parece bobo, mas é obrigatório. O Windows só reconhece o Node em janelas novas.</p>
+<div class="ok">Deu certo se: você digita <code>node -v</code> e aparece algo como <code>v22.11.0</code>. Se aparecer erro, reinicie o notebook e tente de novo.</div></div>
+
+<div class="passo"><b>4. Instalar o Git</b>
+<pre><code>winget install Git.Git</code></pre>
+<p>Alternativa pelo site: <a href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a>, baixe o instalador e clique em Next em todas as telas.</p>
+<div class="ok">Deu certo se: <code>git --version</code> mostra algo como <code>git version 2.47.0</code>.</div></div>
+
+<div class="passo"><b>5. Baixar o projeto</b>
+<p>Cole uma linha por vez, apertando Enter em cada uma:</p>
+<pre><code>cd $HOME\Documents
+git clone https://github.com/THEIMPORTS/ana-local.git
+cd ana-local</code></pre>
+<p>Ele vai criar a pasta <strong>ana-local</strong> dentro de Documentos.</p></div>
+
+<div class="passo"><b>6. Rodar o instalador</b>
+<pre><code>powershell -ExecutionPolicy Bypass -File instalar.ps1</code></pre>
+<div class="ok">Deu certo se: no fim aparece a palavra <strong>Pronto</strong> e a pasta <code>memoria</code> existe dentro de ana-local.</div>
+<div class="erro"><b>Se aparecer "execução de scripts foi desabilitada":</b> você esqueceu o trecho <code>-ExecutionPolicy Bypass</code> do comando. Copie a linha inteira de novo.</div>
+<div class="erro"><b>Se aparecer "node não é reconhecido":</b> feche a janela azul, abra outra e rode o comando outra vez.</div></div>
+</section>
+<section class="fase" id="f2">
+<div class="fase-num">FASE 2 DE 6</div>
+<h2 class="fase-titulo">Ligar o cérebro grátis</h2>
+<div class="tempo">Cerca de 10 minutos. Aqui a Ana passa a pensar sem custo por token.</div>
+
+<div class="passo"><b>1. Pegar a chave gratuita do Google</b>
+<p>Abra <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> e entre com sua conta Google.</p>
+<p>Clique no botão azul <strong>Create API key</strong> (ou "Criar chave de API"). Se pedir para escolher um projeto, aceite o que ele sugerir. A chave aparece começando com <code>AIza...</code>. Clique em copiar.</p></div>
+
+<div class="passo"><b>2. Avisar a Ana qual provedor usar</b>
+<p>Volte para a janela azul, dentro da pasta ana-local, e cole:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File deploy/ativar-modelo-gratis.ps1</code></pre>
+<p>Ele vai mostrar um menu. Digite <code>1</code> (Gemini) e Enter. Depois cole a chave que você copiou e Enter.</p>
+<div class="ok">Deu certo se: aparece a palavra <strong>FUNCIONOU</strong> na tela.</div>
+<div class="erro"><b>Se aparecer 400 ou 403:</b> a chave foi colada errada ou faltou um pedaço. Copie de novo no site e repita.</div>
+<div class="erro"><b>Se aparecer 429:</b> você bateu no limite diário do plano grátis. Rode o mesmo comando e escolha <code>2</code> (Groq). A chave sai em <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a>.</div></div>
+
+<div class="passo"><b>3. Conversar com a Ana</b>
+<pre><code>node src/index.js</code></pre>
+<p>Digite uma pergunta, por exemplo: <code>quais são nossos produtos e preços?</code> Ela deve responder com o catálogo certo.</p>
+<p>Para sair, digite <code>/sair</code>.</p>
+<div class="ok">Deu certo se: ela respondeu citando Pacote IA, QuantBot, Rifa e AgendaZap com os preços corretos.</div></div>
+</section>
+
+<section class="fase" id="f3">
+<div class="fase-num">FASE 3 DE 6</div>
+<h2 class="fase-titulo">WhatsApp atendendo</h2>
+<div class="tempo">Cerca de 30 minutos. O notebook precisa ficar ligado para atender.</div>
+
+<div class="passo"><b>1. Instalar o Docker Desktop</b>
+<p>Baixe em <a href="https://www.docker.com/products/docker-desktop/" target="_blank">docker.com/products/docker-desktop</a>, instale, reinicie o notebook e abra o programa.</p>
+<p>Espere até aparecer no canto inferior esquerdo a palavra <strong>Engine running</strong> em verde. Sem isso, o próximo passo falha.</p></div>
+
+<div class="passo"><b>2. Abrir o Git Bash</b>
+<p>O Git Bash foi instalado junto com o Git. Clique no Iniciar, digite <code>Git Bash</code> e abra.</p>
+<p>Dentro dele, entre na pasta e suba o WhatsApp:</p>
+<pre><code>cd ~/Documents/ana-local
+bash deploy/subir-whatsapp.sh 5531989513698</code></pre>
+<p>Ele instala o servidor de WhatsApp, cria a instância e salva um QR Code em <code>deploy/qr.png</code>.</p></div>
+
+<div class="passo"><b>3. Escanear o QR Code</b>
+<p>Abra o arquivo <code>deploy/qr.png</code>. No celular: WhatsApp, toque nos três pontinhos, <strong>Aparelhos conectados</strong>, <strong>Conectar aparelho</strong> e aponte a câmera para o QR.</p>
+<div class="ok">Deu certo se: no celular aparece o computador na lista de aparelhos conectados.</div>
+<div class="erro"><b>Se o QR expirar:</b> rode o comando do passo 2 de novo e escaneie o novo.</div></div>
+
+<div class="passo"><b>4. Ligar o atendimento</b>
+<pre><code>node src/whatsapp.js</code></pre>
+<p>Deixe essa janela aberta. De outro celular, mande uma mensagem para o número conectado.</p>
+<div class="ok">Deu certo se: a Ana respondeu no WhatsApp e a janela mostrou a mensagem recebida.</div></div>
+</section>
+<section class="fase" id="f4">
+<div class="fase-num">FASE 4 DE 6</div>
+<h2 class="fase-titulo">Rotinas automáticas</h2>
+<div class="tempo">Cerca de 15 minutos. É o que substitui os workflows do Base44.</div>
+
+<div class="passo"><b>1. Abrir o Agendador de Tarefas</b>
+<p>Aperte as teclas <code>Windows + R</code>, digite <code>taskschd.msc</code> e Enter.</p></div>
+
+<div class="passo"><b>2. Criar a tarefa do briefing</b>
+<p>No menu da direita, clique em <strong>Criar Tarefa Básica</strong>. Dê o nome <code>Ana briefing</code> e avance.</p>
+<p>Em gatilho, escolha <strong>Diariamente</strong> e coloque <code>08:00</code>. Avance.</p>
+<p>Em ação, escolha <strong>Iniciar um programa</strong> e preencha:</p>
+<pre><code>Programa: node
+Argumentos: src/rotinas.js briefing
+Iniciar em: C:\Users\SEU_USUARIO\Documents\ana-local</code></pre>
+<p>Troque <code>SEU_USUARIO</code> pelo seu nome de usuário do Windows. Para descobrir, rode <code>echo $HOME</code> na janela azul.</p>
+<div class="ok">Deu certo se: você clica com o botão direito na tarefa, escolhe <strong>Executar</strong>, e aparece um briefing com números.</div></div>
+
+<div class="passo"><b>3. Repetir para as outras rotinas</b>
+<p>Faça o mesmo para:</p>
+<p><code>Ana caixa</code> às <code>09:00</code> com argumentos <code>src/rotinas.js caixa</code></p>
+<p><code>Ana editorial</code> toda segunda às <code>08:30</code> com argumentos <code>src/rotinas.js editorial</code></p></div>
+
+<div class="passo"><b>4. Deixar o WhatsApp sempre no ar</b>
+<p>O Agendador não mantém o atendimento ligado. Para isso, crie uma tarefa com gatilho <strong>Ao fazer logon</strong> e ação <code>node src/whatsapp.js</code> na mesma pasta. Assim, ao ligar o notebook, a Ana já começa a atender.</p></div>
+</section>
+
+<section class="fase" id="f5">
+<div class="fase-num">FASE 5 DE 6</div>
+<h2 class="fase-titulo">Publicar e vender</h2>
+<div class="tempo">Use conforme a necessidade. Tudo aqui tem camada gratuita.</div>
+
+<div class="passo"><b>Site no ar de graça</b>
+<p>Crie uma conta em <a href="https://github.com" target="_blank">github.com</a>, crie um repositório novo, envie o arquivo <code>index.html</code> e vá em <strong>Settings</strong>, depois <strong>Pages</strong>, escolha a branch <strong>main</strong> e salve. O endereço fica <code>seuusuario.github.io/nomedorepo</code>.</p></div>
+
+<div class="passo"><b>Banco de dados grátis</b>
+<p>Duas opções: arquivos locais (o que já usamos, pasta <code>estado</code>) ou <a href="https://supabase.com" target="_blank">supabase.com</a> no plano gratuito, com banco e login prontos.</p></div>
+
+<div class="passo"><b>Automação entre serviços</b>
+<p>Para ligar Gmail, planilha, WhatsApp e outros sem programar: <a href="https://n8n.io" target="_blank">n8n.io</a>, versão comunitária, que roda no seu notebook ou na VPS.</p></div>
+
+<div class="passo"><b>Painel de agentes e custo</b>
+<p><a href="https://github.com/paperclipai/paperclip" target="_blank">github.com/paperclipai/paperclip</a> mostra o time de agentes, metas e orçamento. Instalação: <code>npx paperclipai@latest onboard --yes</code></p></div>
+</section>
+
+<section class="fase" id="f6">
+<div class="fase-num">FASE 6 DE 6</div>
+<h2 class="fase-titulo">Criar sistemas novos</h2>
+<div class="tempo">O método que evita repetir o erro de 58 tarefas paradas.</div>
+
+<div class="passo"><b>Sempre nesta ordem</b>
+<p><strong>1. A regra:</strong> escreva em <code>estrutura/sistemas/</code> o que o sistema faz, quem é o dono e o que ele nunca pode fazer.</p>
+<p><strong>2. O estado:</strong> crie o arquivo em <code>estado/</code> com os números que ele lê.</p>
+<p><strong>3. A rotina:</strong> acrescente o comando em <code>src/rotinas.js</code> para rodar todo dia.</p>
+<p><strong>4. A tela:</strong> só depois, se precisar.</p>
+<div class="ok">Regra de ouro: sistema sem rotina é só um documento bonito. Se não roda todo dia, não existe.</div></div>
+</section>
+
+<section class="fase" id="ajuda">
+<div class="fase-num">SOS</div>
+<h2 class="fase-titulo">Se travar, o que fazer</h2>
+<div class="passo"><b>Como pedir ajuda para mim</b>
+<p>Me mande três coisas: o número da fase, o comando que você colou e o texto do erro, copiando a linha vermelha inteira.</p>
+<p>Com isso eu te devolvo o comando certo, sem você precisar entender o problema.</p></div>
+<div class="passo"><b>Os três erros mais comuns</b>
+<p><strong>Node não reconhecido:</strong> a janela é antiga. Feche, abra outra.</p>
+<p><strong>Docker parado:</strong> abra o Docker Desktop e espere o Engine running.</p>
+<p><strong>Chave inválida:</strong> copie de novo no site, sem espaços antes ou depois.</p></div>
+</section>
+
+<p style="text-align:center;color:#8A94A6;font-size:12px;margin-top:40px">ANATECH MG · guia local, nenhum dado sai do seu computador</p>
+</div></body></html>
